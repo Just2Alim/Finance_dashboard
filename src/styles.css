@@ -78,6 +78,62 @@
 .team-decision-tile dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:11px 0 0}
 .team-decision-tile dl div{min-width:0}
 .team-decision-tile dt{color:var(--muted);font-size:9px;margin-bottom:3px}
+
+/* Competitor research: use readable profiles instead of a horizontally overflowing spreadsheet. */
+.page-content{max-width:1600px;padding-top:34px}
+.page-head{margin-bottom:20px}
+.panel{border-radius:10px}
+.competitor-workspace{display:grid;gap:12px}
+.competitor-toolbar{display:flex;align-items:end;gap:14px;padding:2px 2px 4px}
+.competitor-toolbar>div{flex:1;min-width:190px}
+.competitor-toolbar h2{margin:0 0 4px;font-size:14px;color:var(--ink)}
+.competitor-toolbar p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+.competitor-search{display:grid;gap:5px;width:min(290px,28%);color:var(--muted);font-size:9px}
+.competitor-search input,.competitor-profile input,.competitor-profile textarea{min-width:0;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink);padding:8px 9px;font-size:10px}
+.competitor-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.competitor-profile{min-width:0;padding:15px 16px;margin:0;box-shadow:var(--shadow)}
+.competitor-profile-head{display:flex;align-items:center;gap:10px;min-width:0}
+.competitor-title{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.competitor-title>div{min-width:0;flex:1}
+.competitor-title input{font-size:12px;font-weight:700;padding:7px 8px}
+.competitor-title a{display:block;max-width:100%;margin:5px 0 0 8px;color:var(--muted);font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.competitor-title a:hover{text-decoration:underline}
+.competitor-profile-details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.competitor-profile-details>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:var(--muted);font-size:9px;list-style:none}
+.competitor-profile-details>summary::-webkit-details-marker{display:none}
+.competitor-profile-details[open]>summary>svg{transform:rotate(180deg)}
+.competitor-profile-details .competitor-profile-fields{padding-top:10px}
+.competitor-kpis{display:flex;gap:12px;flex:none}
+.competitor-kpis>div{display:grid;gap:3px;text-align:right}
+.competitor-kpis b{font-size:12px;color:var(--green)}
+.competitor-kpis span{font-size:8px;color:var(--muted);white-space:nowrap}
+.competitor-profile-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 9px;margin-top:13px}
+.competitor-profile-fields .field{min-width:0;margin:0 0 7px}
+.competitor-profile-fields .field>span{font-size:8px}
+.competitor-profile textarea{min-height:58px;resize:vertical;line-height:1.45}
+.competitor-notes{grid-column:span 2}
+.competitor-profile .verify-toggle{align-self:center;border:0;padding:0;margin:0 0 7px;font-size:9px}
+.competitor-profile .verify-toggle small{font-size:8px}
+.post-metrics{min-width:0;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.post-metrics summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;color:var(--ink)}
+.post-metrics summary::-webkit-details-marker{display:none}
+.post-metrics summary>span{display:grid;gap:3px}
+.post-metrics summary b{font-size:10px}
+.post-metrics summary small{font-size:8px;color:var(--muted);font-weight:400}
+.post-metrics[open] summary>svg{transform:rotate(180deg)}
+.post-metrics-grid{min-width:0;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.post-metric-card{display:grid;grid-template-columns:70px repeat(2,minmax(0,1fr));gap:6px 9px;align-items:end;padding:10px 11px}
+.post-metric-card>b{grid-column:1/-1;margin:0;font-size:10px}
+.post-metric-card label{min-width:0;margin:0;font-size:8px}
+.post-metric-card label:nth-of-type(1){grid-column:span 1}
+.post-metric-card label:nth-of-type(2){grid-column:span 2}
+.post-metric-card input{font-size:9px!important;padding:6px!important}
+.post-metric-card>small{grid-column:1/-1;padding-top:6px}
+.app-shell[data-theme="dark"] .competitor-title a{color:#b0b7ad}
+.app-shell[data-theme="dark"] .competitor-kpis b{color:#a4c49f}
+.app-shell[data-theme="dark"] .competitor-profile input,.app-shell[data-theme="dark"] .competitor-profile textarea,.app-shell[data-theme="dark"] .competitor-search input{background:#151b17;border-color:#3a453c;color:#e4e9e2}
+@media(max-width:1100px){.competitor-cards{grid-template-columns:1fr}.competitor-profile-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.competitor-toolbar{align-items:stretch;flex-direction:column}.competitor-search{width:100%}.competitor-profile{padding:13px}.competitor-profile-head{align-items:flex-start;flex-wrap:wrap}.competitor-title{width:100%}.competitor-kpis{width:calc(100% - 40px);justify-content:space-around}.competitor-profile-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.competitor-notes{grid-column:1/-1}.post-metric-card{grid-template-columns:repeat(2,minmax(0,1fr))}.post-metric-card label:nth-of-type(1),.post-metric-card label:nth-of-type(2){grid-column:span 2}}
 .team-decision-tile dd{margin:0;color:var(--ink);font-size:10px;line-height:1.45}
 .decision-format-note{font-size:10px;color:var(--muted);margin:12px 0 0}
 .app-shell[data-theme="dark"] .team-decision-tile{background:#253027;border-color:#3b493e}
