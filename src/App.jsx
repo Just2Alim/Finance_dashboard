@@ -110,7 +110,9 @@ function loadData() {
       'startupCosts', 'discountScenario', 'fundingNeed', 'firstMonthRevenueBreakEven', 'competitorUnknowns',
     ]
     const sourceData = migrate ? Object.fromEntries(seededFields.map(key => [key, defaults[key]])) : {}
-    const actuals = raw.actuals || defaults.actuals
+    const savedActuals = raw.actuals || defaults.actuals
+    const savedActualsExist = Number(savedActuals.sales) > 0 || Number(savedActuals.revenue) > 0 || Number(savedActuals.adSpend) > 0
+    const actuals = migrate && !savedActualsExist ? defaults.actuals : savedActuals
     const hasRecordedActuals = Number(actuals.sales) > 0 || Number(actuals.revenue) > 0 || Number(actuals.adSpend) > 0
     const businessStatus = migrate && hasRecordedActuals
       ? `В проект внесён факт за ${actuals.period || 'указанный период'}: ${integer(actuals.sales)} продаж, выручка ${money(actuals.revenue)}, расходы на рекламу ${money(actuals.adSpend)}.`
@@ -125,6 +127,7 @@ function loadData() {
       sourceDataVersion: defaultBusiness.sourceDataVersion,
       projectDescriptionVersion: 1,
       businessStatus,
+      actuals,
       experiments: migrate
         ? [...savedExperiments.filter(item => String(item.hypothesis || '').trim()), ...defaults.experiments.filter(seed => !savedExperiments.some(item => item.id === seed.id))]
         : savedExperiments.length ? savedExperiments : defaults.experiments,
