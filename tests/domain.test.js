@@ -37,6 +37,17 @@ describe('business calculations', () => {
     expect(calculateInventory().landedCostPerUnit).toBeNull()
   })
 
+  it('includes expected damage and combines daily demand across lots', () => {
+    const result = calculateInventory([
+      { quantity: 40, sold: 0, purchaseCost: 1215, deliveryCost: 700, packagingCost: 200, damageCost: 120, leadDays: 20, dailySales: 0.45 },
+      { quantity: 35, sold: 0, purchaseCost: 1215, deliveryCost: 700, packagingCost: 200, damageCost: 120, leadDays: 20, dailySales: 0.38 },
+      { quantity: 25, sold: 0, purchaseCost: 1215, deliveryCost: 700, packagingCost: 200, damageCost: 120, leadDays: 20, dailySales: 0.3 },
+    ])
+    expect(result.remainingInvestment).toBe(223500)
+    expect(result.landedCostPerUnit).toBe(2235)
+    expect(result.reorderPoint).toBe(23)
+  })
+
   it('calculates channel funnel metrics and handles a zero conversion rate', () => {
     const metrics = getChannelMetrics({ reachPerDay: 50, conversionRate: 2, monthlyBudget: 10000 }, defaultBusiness)
     expect(metrics).toEqual({ contacts: 1500, customers: 30, cac: 10000 / 30, revenue: 180000 })
