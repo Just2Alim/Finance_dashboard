@@ -83,3 +83,20 @@
 .app-shell[data-theme="dark"] .team-decision-tile{background:#253027;border-color:#3b493e}
 .app-shell[data-theme="dark"] .team-decision-title span{color:#b2c6a6}
 @media(max-width:600px){.team-decision-tile dl{grid-template-columns:1fr}}
+.ai-project-conclusion{padding:22px 24px;border-left:4px solid #829878}
+.ai-project-conclusion h2{margin:8px 0 10px;font:700 20px 'Avenir Next',Avenir,'Segoe UI',sans-serif;color:var(--ink)}
+.ai-project-conclusion p{max-width:900px;color:var(--muted);font-size:11px;line-height:1.7;margin:8px 0}
+.ai-conclusion-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ai-conclusion-stats span{padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);font-size:10px;color:var(--muted)}
+.ai-conclusion-stats b{display:block;font-size:16px;color:var(--ink);margin-bottom:3px}
+.ai-full-prompt{margin:13px 0;padding:15px 17px}
+.ai-full-prompt summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.ai-full-prompt summary::-webkit-details-marker{display:none}
+.ai-full-prompt summary b,.ai-full-prompt summary small{display:block}
+.ai-full-prompt summary b{font-size:12px;color:var(--ink)}
+.ai-full-prompt summary small{font-size:10px;color:var(--muted);margin-top:4px}
+.ai-full-prompt textarea{display:block;width:100%;min-height:300px;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.ai-live-note{display:flex;gap:8px;align-items:flex-start;margin:12px 0;padding:11px 13px;border-radius:7px;background:#f1f4ed;color:#64715e;font-size:10px;line-height:1.55}
+.ai-live-note svg{flex:none;margin-top:1px}
+.app-shell[data-theme="dark"] .ai-live-note{background:#252e27;color:#c0c9bd}
+@media(max-width:600px){.ai-project-conclusion{padding:16px}.ai-project-conclusion h2{font-size:17px}.ai-conclusion-stats{display:grid;grid-template-columns:1fr}.ai-full-prompt summary{align-items:flex-start;flex-direction:column}.ai-full-prompt textarea{min-height:220px}}
