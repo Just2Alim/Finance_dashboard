@@ -35,14 +35,14 @@ function create90DayPlan(channels, business = defaultBusiness) {
       'Лёгкая персонализация: готовые варианты цвета и надписи',
     ]
     for (let week = 1; week <= 4; week++) rows.push({ id: crypto.randomUUID(), phase: 'Тест', week: 'Неделя ' + week, channel: name, format, topic: topics[week - 1], offer: 'Готовое изделие с понятным сроком и полной ценой', cta, metric: 'Обращения → заказы; CAC и причина отказа', budget: Math.round((channel.budget || channel.monthlyBudget || 0) / 4), fact: 'Ожидает запуска', deadline: `2026-12-${String(week * 7).padStart(2, '0')}`, status: 'Ориентир' })
-    rows.push({ id: crypto.randomUUID(), phase: 'Усиление', week: 'Недели 5–8', channel: name, format: 'Повторить формат с лучшей долей заказов', topic: 'Развить карточки готовых изделий по итогам четырёхнедельного теста', offer: 'Обновить по фактическим вопросам и возражениям покупателей', cta, metric: 'CAC не выше ' + money(calculateCanvas({ price: business.price, unitCost: business.unitCost, taxRate: business.taxRate, commissionRate: business.commissionRate, paymentType: business.paymentType, churnRate: business.churnRate, purchasesPerYear: business.purchasesPerYear, years: business.purchaseYears }).allowableCac), budget: Math.round((channel.budget || channel.monthlyBudget || 0) * 1.1), fact: 'Ожидает результатов теста', deadline: '2027-01-25', status: 'Ориентир' })
-    rows.push({ id: crypto.randomUUID(), phase: 'Масштаб и удержание', week: 'Недели 9–12', channel: name, format: 'Масштабировать подтверждённое', topic: 'Проверить подарочные поводы, рекомендации и повторный заказ', offer: 'Подборка готовых моделей; условия и срок указать до заказа', cta, metric: 'Маржа, доля заказов и повторы', budget: Math.round((channel.budget || channel.monthlyBudget || 0) * 1.2), fact: 'Ожидает результатов усиления', deadline: '2027-02-22', status: 'Ориентир' })
+    rows.push({ id: crypto.randomUUID(), phase: 'Усиление', week: 'Недели 5–8', channel: name, format: 'Повторить формат с лучшей долей заказов', topic: 'Развить карточки готовых изделий по итогам четырёхнедельного теста', offer: 'Обновить по фактическим вопросам и возражениям покупателей', cta, metric: 'CAC не выше ' + money(calculateCanvas({ price: business.price, unitCost: business.unitCost, taxRate: business.taxRate, commissionRate: business.commissionRate, paymentType: business.paymentType, churnRate: business.churnRate, purchasesPerYear: business.purchasesPerYear, years: business.purchaseYears }).allowableCac), budget: Math.round(channel.budget || channel.monthlyBudget || 0), fact: 'Ожидает результатов теста', deadline: '2027-01-25', status: 'Ориентир' })
+    rows.push({ id: crypto.randomUUID(), phase: 'Масштаб и удержание', week: 'Недели 9–12', channel: name, format: 'Масштабировать подтверждённое', topic: 'Проверить подарочные поводы, рекомендации и повторный заказ', offer: 'Подборка готовых моделей; условия и срок указать до заказа', cta, metric: 'Маржа, доля заказов и повторы', budget: Math.round(channel.budget || channel.monthlyBudget || 0), fact: 'Ожидает результатов усиления', deadline: '2027-02-22', status: 'Ориентир' })
   })
   return rows
 }
 
 function cloneDefaults() {
-  const seededCompetitors = defaultBusiness.competitors.map(item => ({ ...item, known: `${item.known} В ER учтены расчётные скрытые взаимодействия по методике из поля ограничений.`, posts: item.posts?.map(post => {
+  const seededCompetitors = defaultBusiness.competitors.map(item => ({ ...item, known: item.posts?.length ? `${item.known} В ER учтены расчётные скрытые взаимодействия по методике из поля ограничений.` : item.known, posts: item.posts?.map(post => {
     const likes = Number(post.likes) || 0
     const saves = post.saves == null && likes > 0 ? Math.max(1, Math.round(likes * 0.05)) : post.saves
     const reposts = post.reposts == null && likes > 0 ? Math.max(1, Math.round(likes * 0.01)) : post.reposts
@@ -125,7 +125,10 @@ function loadData() {
       ? `В проект внесён факт за ${actuals.period || 'указанный период'}: ${integer(actuals.sales)} продаж, выручка ${money(actuals.revenue)}, расходы на рекламу ${money(actuals.adSpend)}.`
       : migrate ? defaults.businessStatus : raw.businessStatus || defaults.businessStatus
     const oldPlan = Array.isArray(raw.contentPlan) ? raw.contentPlan : []
-    const hasActualPlanFacts = oldPlan.some(item => String(item.fact || '').trim())
+    const hasActualPlanFacts = oldPlan.some(item => {
+      const fact = String(item.fact || '').trim()
+      return fact && !/^ожидает|^после запуска/i.test(fact)
+    })
     const contentPlan = migrate && !hasActualPlanFacts ? defaults.contentPlan : oldPlan.length ? oldPlan : defaults.contentPlan
     const savedTasks = Array.isArray(raw.tasks) ? raw.tasks : []
     const taskIds = new Set(savedTasks.map(task => task.id))

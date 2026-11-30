@@ -56,12 +56,19 @@ export function calculateFormatEr(row) {
 }
 
 export function analyzeCompetitorFormats(rows = []) {
-  const usable = rows.map((row,index) => ({ ...row, index, er: calculateFormatEr(row) })).filter(row => row.er !== null && row.format?.trim() && row.competitor?.trim())
+  const normalizeFormat = value => {
+    const format = String(value || '').trim()
+    if (/^reels\b/i.test(format)) return 'Reels'
+    if (/^карусел/i.test(format)) return 'Карусель'
+    if (/^stories\b|^сторис\b/i.test(format)) return 'Stories'
+    return format
+  }
+  const usable = rows.map((row,index) => ({ ...row, index, baseFormat: normalizeFormat(row.format), er: calculateFormatEr(row) })).filter(row => row.er !== null && row.baseFormat && row.competitor?.trim())
   const overallAverage = usable.length ? usable.reduce((sum, row) => sum + row.er, 0) / usable.length : null
   const competitors = new Set(rows.map(row => row.competitor?.trim()).filter(Boolean))
-  const names = [...new Set(usable.map(row => row.format.trim()))]
+  const names = [...new Set(usable.map(row => row.baseFormat))]
   const formats = names.map(format => {
-    const formatRows = usable.filter(row => row.format.trim() === format)
+    const formatRows = usable.filter(row => row.baseFormat === format)
     const perCompetitor = new Map()
     formatRows.forEach(row => {
       const key = row.competitor?.trim() || `row-${row.index}`

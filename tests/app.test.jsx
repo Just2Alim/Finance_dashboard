@@ -24,7 +24,7 @@ describe('FIELDNOTE workspace', () => {
     await user.click(within(contentTable).getAllByRole('button', { name: /Создать задачу из плана/ })[0])
     expect(screen.getByDisplayValue(/Подготовить: 3–5 готовых моделей/)).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Командные задачи' })).toBeTruthy()
-    expect(within(contentTable).getAllByRole('row')).toHaveLength(19)
+    expect(within(contentTable).getAllByRole('row')).toHaveLength(31)
   })
 
   it('shows the required GTM canvas and derives the resale LTV and CAC', async () => {
@@ -45,6 +45,15 @@ describe('FIELDNOTE workspace', () => {
     expect(screen.getByText('8 / 8 пройдено')).toBeTruthy()
   })
 
+  it('loads five suitable channels while keeping the monthly marketing cap', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: 'Каналы' }))
+    expect(screen.getByDisplayValue('Блогеры и нишевые каналы')).toBeTruthy()
+    expect(screen.getByDisplayValue('Партнёрства с цветочными и gift-магазинами')).toBeTruthy()
+    expect(screen.getByText('Плановые расходы / бюджет').parentElement.textContent.replace(/\u00a0/g, ' ')).toContain('4 000 ₸')
+  })
+
   it('fills the channel forecast when an earlier saved workspace is opened', async () => {
     localStorage.setItem('fieldnote-business-v1', JSON.stringify({
       sourceDataVersion: 11,
@@ -60,7 +69,7 @@ describe('FIELDNOTE workspace', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /GTM-итог/ }))
-    expect(screen.getByText('24.00')).toBeTruthy()
+    expect(screen.getByText('9.00')).toBeTruthy()
     expect(screen.getAllByText('Сообщество').length).toBeGreaterThan(0)
   })
 
@@ -71,6 +80,6 @@ describe('FIELDNOTE workspace', () => {
     const conversion = screen.getAllByLabelText(/Конверсия контакта/)[0]
     await user.clear(conversion)
     await user.type(conversion, '10')
-    expect(screen.getByRole('img', { name: /Соцсети и баннерная реклама: 4\.0 \/ мес\./ })).toBeTruthy()
+    expect(screen.getByRole('img', { name: /Соцсети и баннерная реклама: 2\.0 \/ мес\./ })).toBeTruthy()
   })
 })
