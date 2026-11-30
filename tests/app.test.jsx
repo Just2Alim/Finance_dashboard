@@ -37,12 +37,15 @@ describe('FIELDNOTE workspace', () => {
     expect(screen.getAllByText('1 175 ₸').length).toBeGreaterThan(0)
   })
 
-  it('shows the GTM conclusion and the full specification control test', async () => {
+  it('shows the requirements-based GTM conclusion and 30-day orientir checks', async () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /GTM-итог/ }))
     expect(screen.getByRole('heading', { name: 'Итог и решение команды' })).toBeTruthy()
-    expect(screen.getByText('8 / 8 пройдено')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Соцсети и баннерная реклама' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Формат и оффер' })).toBeTruthy()
+    expect(screen.getAllByText('ИИ может рекомендовать, но итоговое решение всегда за человеком.').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Ориентир').length).toBeGreaterThan(0)
   })
 
   it('loads five suitable channels while keeping the monthly marketing cap', async () => {
@@ -69,7 +72,7 @@ describe('FIELDNOTE workspace', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /GTM-итог/ }))
-    expect(screen.getByText('9.00')).toBeTruthy()
+    expect(screen.getByText('Соцсети и баннерная реклама · первый тест')).toBeTruthy()
     expect(screen.getAllByText('Сообщество').length).toBeGreaterThan(0)
   })
 
