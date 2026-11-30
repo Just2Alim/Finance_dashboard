@@ -82,6 +82,29 @@
 /* Competitor research: use readable profiles instead of a horizontally overflowing spreadsheet. */
 .page-content{max-width:1600px;padding-top:34px}
 .page-head{margin-bottom:20px}
+.page-head-copy{min-width:0;flex:1}
+.page-title-row{display:flex;align-items:center;gap:10px;min-width:0}
+.page-title-row h1{margin:0}
+.page-help-trigger{width:28px;height:28px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--muted);transition:background .15s,color .15s,border-color .15s,transform .15s}
+.page-help-trigger:hover{background:var(--green-soft);border-color:#b9c8b7;color:var(--green);transform:translateY(-1px)}
+.page-help-overlay{position:fixed;inset:0;z-index:100;background:rgba(21,27,22,.58);backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px}
+.page-help-dialog{width:min(720px,100%);max-height:min(82vh,760px);overflow:auto;padding:26px 30px 30px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.page-help-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.page-help-heading h2{margin:6px 0 0;font-size:24px;line-height:1.2;letter-spacing:-.5px}
+.page-help-close{width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);font-size:24px;line-height:1}
+.page-help-close:hover{background:var(--green-soft);color:var(--green)}
+.page-help-intro{margin:15px 0 20px;color:var(--muted);font-size:13px;line-height:1.7}
+.page-help-sections{display:grid;gap:14px}
+.page-help-sections article{padding-top:13px;border-top:1px solid var(--line)}
+.page-help-sections h3{margin:0 0 5px;font-size:13px}
+.page-help-sections p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.app-shell[data-theme="dark"] .page-help-trigger{background:#222c24;border-color:#3a473b;color:#b1bcae}
+.app-shell[data-theme="dark"] .page-help-trigger:hover,.app-shell[data-theme="dark"] .page-help-close:hover{background:#2e4032;color:#d7e7d5;border-color:#5e7a62}
+.app-shell[data-theme="dark"] .page-help-dialog{background:#1c241e;border-color:#37433a;color:#e7ebe5}
+.app-shell[data-theme="dark"] .page-help-close{border-color:#3b493e;color:#b5bfb4}
+.app-shell[data-theme="dark"] .page-help-intro,.app-shell[data-theme="dark"] .page-help-sections p{color:#b2bcb1}
+.app-shell[data-theme="dark"] .page-help-sections article{border-color:#354038}
+@media(max-width:600px){.page-title-row{align-items:flex-start}.page-help-trigger{margin-top:5px}.page-help-overlay{padding:12px}.page-help-dialog{max-height:88vh;padding:20px 18px 22px}.page-help-heading h2{font-size:20px}}
 .panel{border-radius:10px}
 .competitor-workspace{display:grid;gap:12px}
 .competitor-toolbar{display:flex;align-items:end;gap:14px;padding:2px 2px 4px}
