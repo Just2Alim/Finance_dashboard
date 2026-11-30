@@ -17,10 +17,29 @@ describe('FIELDNOTE workspace', () => {
   it('turns a content plan item into an assignable team task', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /План и задачи/ }))
+    await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /Контент-план/ }))
     const contentTable = screen.getByRole('table')
-    await user.click(within(contentTable).getAllByRole('button', { name: /Создать задачу из идеи/ })[0])
-    expect(screen.getByDisplayValue(/Подготовить: Показать ценность предложения/)).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Задачи команды' })).toBeTruthy()
+    await user.click(within(contentTable).getAllByRole('button', { name: /Создать задачу из плана/ })[0])
+    expect(screen.getByDisplayValue(/Подготовить: Проверить спрос и понятность предложения/)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Командные задачи' })).toBeTruthy()
+    expect(within(contentTable).getAllByRole('row')).toHaveLength(19)
+  })
+
+  it('shows the required GTM canvas and derives the resale LTV and CAC', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /Канвас GTM/ }))
+    expect(screen.getByRole('heading', { name: 'Канвас проекта' })).toBeTruthy()
+    expect(screen.getByLabelText('Тип проекта').value).toBe('goods')
+    expect(screen.getAllByText('3 525 ₸').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('1 175 ₸').length).toBeGreaterThan(0)
+  })
+
+  it('shows the GTM conclusion and the full specification control test', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /GTM-итог/ }))
+    expect(screen.getByRole('heading', { name: 'Итог и решение команды' })).toBeTruthy()
+    expect(screen.getByText('8 / 8 пройдено')).toBeTruthy()
   })
 })

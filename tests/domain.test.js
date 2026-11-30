@@ -5,10 +5,10 @@ describe('business calculations', () => {
   it('uses the supplied resale numbers and derives unit economics', () => {
     const result = calculateBusiness(defaultBusiness)
     expect(result.unitMargin).toBe(3525)
-    expect(result.breakEvenUnits).toBe(39)
-    expect(result.monthlyProfit).toBe(75475)
+    expect(result.breakEvenUnits).toBe(48)
+    expect(result.monthlyProfit).toBe(42625)
     expect(result.plannedCustomers).toBe(30)
-    expect(result.targetCac).toBeCloseTo(294.12, 1)
+    expect(result.targetCac).toBeCloseTo(117.65, 1)
   })
 
   it('returns safe values for missing or invalid margins', () => {
@@ -20,7 +20,7 @@ describe('business calculations', () => {
   it('compares downside, base and upside sales scenarios', () => {
     const results = calculateScenarios(defaultBusiness)
     expect(results.map(item => item.sales)).toEqual([24, 60, 150])
-    expect(results[1].profit).toBe(75475)
+    expect(results[1].profit).toBe(42625)
   })
 
   it('calculates landed cost, tied-up cash and reorder point for resale lots', () => {
