@@ -16,7 +16,6 @@ export function calculateCanvas(input = {}) {
 
 export function evaluateChannels(channels = [], canvas = {}) {
   const baseLtv = Number(canvas.ltv) || 0
-  const target = Math.max(0, Number(canvas.targetCustomers) || 0)
   const results = channels.map((channel, index) => {
     const paid = channel.model === 'paid'
     const budget = Math.max(0, Number(channel.budget) || 0)
@@ -27,7 +26,7 @@ export function evaluateChannels(channels = [], canvas = {}) {
     const cac = customers > 0 ? expenses / customers : expenses === 0 && customers > 0 ? 0 : null
     const ltvToCac = cac === 0 ? Infinity : cac > 0 ? baseLtv / cac : null
     const signal = expenses === 0 && customers > 0 ? 'free' : ltvToCac === null ? 'unknown' : ltvToCac >= 3 ? 'green' : ltvToCac >= 1 ? 'yellow' : 'red'
-    return { ...channel, index, expenses, contacts, customers, cac, ltvToCac, signal, isBest: false, qualifies: customers !== null && customers >= target * 0.25 }
+    return { ...channel, index, expenses, contacts, customers, cac, ltvToCac, signal, isBest: false, qualifies: customers !== null && customers > 0 }
   })
   const eligible = results.filter(item => item.qualifies)
   const winner = eligible.find(item => item.signal === 'free') || eligible.filter(item => item.ltvToCac !== null).sort((a, b) => (b.ltvToCac || 0) - (a.ltvToCac || 0))[0]
