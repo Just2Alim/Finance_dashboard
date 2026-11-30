@@ -20,7 +20,7 @@ describe('FIELDNOTE workspace', () => {
     await user.click(within(screen.getByRole('navigation')).getByRole('button', { name: /Контент-план/ }))
     const contentTable = screen.getByRole('table')
     await user.click(within(contentTable).getAllByRole('button', { name: /Создать задачу из плана/ })[0])
-    expect(screen.getByDisplayValue(/Подготовить: Проверить спрос и понятность предложения/)).toBeTruthy()
+    expect(screen.getByDisplayValue(/Подготовить: 3–5 готовых моделей/)).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Командные задачи' })).toBeTruthy()
     expect(within(contentTable).getAllByRole('row')).toHaveLength(19)
   })
